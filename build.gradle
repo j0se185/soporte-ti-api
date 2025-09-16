@@ -1,0 +1,52 @@
+// ====== Proyecto Spring Boot - soporte-ti-api ======
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.3.4'
+    id 'io.spring.dependency-management' version '1.1.6'
+}
+
+group = 'com.soporteti'
+version = '0.0.1-SNAPSHOT'
+
+// Java 17 (compatible con Spring Boot 3.x)
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+    // Si prefieres toolchain (opcional):
+    // toolchain { languageVersion = JavaLanguageVersion.of(17) }
+}
+
+// Dependencias principales (sin repos aquí; se definen en settings.gradle)
+dependencies {
+    // Web MVC + validaciones
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+
+    // JPA/Hibernate
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+
+    // Crypto (BCrypt, etc.)
+    implementation 'org.springframework.security:spring-security-crypto:6.3.2'
+
+    // Driver de base de datos (MySQL/MariaDB)
+    runtimeOnly 'com.mysql:mysql-connector-j:8.4.0'
+
+    // Calidad de vida en desarrollo (auto-restart)
+    developmentOnly 'org.springframework.boot:spring-boot-devtools'
+
+    // Lombok (opcional; si no lo usas, puedes quitar estas 2 líneas)
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    // Tests
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
+
+// Encoding consistente en compilación (opcional, pero recomendable)
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
